@@ -1,0 +1,50 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Security Groups - Stack 1
+
+Resources:
+  SGec2TuNombre:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupName: sg-ec2-daniel-leon
+      GroupDescription: Security Group para EC2 publica
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 22
+          ToPort: 22
+          CidrIp: 0.0.0.0/0
+        - IpProtocol: tcp
+          FromPort: 80
+          ToPort: 80
+          CidrIp: 0.0.0.0/0
+      Tags:
+        - Key: Name
+          Value: sg-ec2-daniel-leon
+
+  SGalbTuNombre:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupName: sg-alb-daniel-leon
+      GroupDescription: Security Group para ALB
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 80
+          ToPort: 80
+          CidrIp: 0.0.0.0/0
+        - IpProtocol: tcp
+          FromPort: 443
+          ToPort: 443
+          CidrIp: 0.0.0.0/0
+      Tags:
+        - Key: Name
+          Value: sg-alb-daniel-leon
+
+Outputs:
+  SGec2Id:
+    Value: !Ref SGec2daniel-leon
+    Export:
+      Name: SGec2Id-daniel-leon
+
+  SGalbId:
+    Value: !Ref SGalbdaniel-leon
+    Export:
+      Name: SGalbId-daniel-leon
